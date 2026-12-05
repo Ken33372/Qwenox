@@ -1152,7 +1152,7 @@ struct GpuModel {
   RouterQ8Entry ensure_router_q8(int l, const WView& rtw) {
     if ((int)rt_q8_.size() < g_cfg.layers) rt_q8_.resize((size_t)g_cfg.layers);
     auto& e = rt_q8_[(size_t)l];
-    if (!e.q && rtw.dtype == 0 && rtw.rows == 512) {
+    if (!e.q && rtw.dtype == 0 && (rtw.rows == 512 || rtw.rows == 256)) {
       DALLOC(&e.q, (size_t)rtw.rows * rtw.cols);
       DALLOC(&e.sc, (size_t)rtw.rows * 4);
       launch_k_quant_bf16_to_q8row((unsigned)rtw.rows, 1, 1, 256, 0, (const uint16_t*)rtw.data, e.q, e.sc, (int)rtw.rows, (int)rtw.cols, g_str);
